@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# Efoy Web (`web`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web frontend for the **Efoy (እፎይ)** platform, built with React 19, TypeScript, Vite 8, and Tailwind CSS 4.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **UI & Routing:** React 19, React Router DOM 7, Tailwind CSS 4, Lucide React
+- **State & Data:** TanStack React Query 5, Zustand 5, Axios
+- **Forms & Validation:** React Hook Form, Zod, `@hookform/resolvers`
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Available Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Defined in `package.json`:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `npm run dev` — run `node init` and start the Vite development server
+- `npm run build` — run `node init`, type-check with `tsc -b`, and build with Vite
+- `npm run lint` — run ESLint across the repository
+- `npm run preview` — preview the production build locally
+- `npm run format` — format files with Prettier
+- `npm run format:check` — check formatting with Prettier
+
+## Project Structure (`src/`)
+
+```text
+src/
+  main.tsx           # Application entry point
+  App.tsx            # Root component
+  app/               # providers/ and router/ scaffolding
+  assets/            # icons/, images/, and static assets
+  components/        # layout/ and ui/ shared components
+  config/            # Environment and app configuration
+  features/          # admin, appointments, auth, exercises, journal,
+                     # notifications, patient, reports, therapist, workspaces
+  hooks/             # Shared React hooks
+  lib/               # api/ client and utils/
+  styles/            # Global stylesheets
+  test/              # Test utilities
+  types/             # Shared TypeScript types
 ```
