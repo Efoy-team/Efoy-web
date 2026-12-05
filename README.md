@@ -18,8 +18,8 @@ npm ci
 
 Defined in `package.json`:
 
-- `npm run dev` — run `node init` and start the Vite development server
-- `npm run build` — run `node init`, type-check with `tsc -b`, and build with Vite
+- `npm run dev` — start the Vite development server
+- `npm run build` — type-check with `tsc -b` and build with Vite
 - `npm run lint` — run ESLint across the repository
 - `npm run preview` — preview the production build locally
 - `npm run format` — format files with Prettier
